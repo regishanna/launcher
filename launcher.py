@@ -247,7 +247,7 @@ class Launcher:
 
     def perform_update(self, download_url, expected_sha):
         logger.info("Update: downloading from %s", download_url)
-        tmp_dir = tempfile.mkdtemp(prefix="launcher_update_")
+        tmp_dir = tempfile.mkdtemp(prefix="launcher_update_", dir="/var/tmp")
 
         try:
             # download update file
