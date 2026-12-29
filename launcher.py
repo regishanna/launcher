@@ -270,7 +270,7 @@ class Launcher:
                 archive_path = Path(archive).resolve()
 
                 # replace old archive
-                os.replace(tmp_file, archive_path)
+                shutil.move(tmp_file, archive_path)
 
                 # decompress
                 if self.extract_dir.exists():
@@ -282,7 +282,7 @@ class Launcher:
             else:
                 # single executable mode
                 # replace old executable
-                os.replace(tmp_file, self.exec_path)
+                shutil.move(tmp_file, self.exec_path)
 
             # ensure executable bit for user is set
             st = self.exec_path.stat()
